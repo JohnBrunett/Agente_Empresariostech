@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escáner de Viabilidad (Fase 0) - EmpresariosTech</title>
+  <meta name="description" content="Agente de voz inteligente para la recopilación de datos y diagnóstico previo de viabilidad empresarial de EmpresariosTech.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-container" id="appContainer">
+    
+    <!-- Top Header -->
+    <header class="app-header" id="appHeader">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">EMPRESARIOS<span class="brand-highlight">TECH</span></span>
+      </div>
+      <div class="system-status">
+        <span class="status-indicator-dot pulsing" id="statusDot"></span>
+        <span class="status-text" id="statusText">Agente Conectado</span>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Cuestionario Voice Flow -->
+      <section class="flow-section" id="flowSection">
+        
+        <!-- Timeline Progress -->
+        <div class="timeline-container" id="timelineContainer">
+          <div class="timeline-line">
+            <div class="timeline-progress-bar" id="timelineProgress"></div>
+          </div>
+          <div class="timeline-steps" id="timelineSteps">
+            <!-- Steps are dynamically inserted here -->
+          </div>
+        </div>
+
+        <!-- Question Panel Card -->
+        <div class="question-card" id="questionCard">
+          
+          <!-- Meta Info (Step indicator) -->
+          <span class="step-badge" id="stepBadge">PREGUNTA 1 DE 8</span>
+          
+          <!-- Question Headings -->
+          <div class="question-header">
+            <h1 class="question-title" id="questionTitle">Cargando...</h1>
+            <p class="question-description" id="questionDescription">Cargando la descripción de la pregunta...</p>
+          </div>
+
+          <!-- Central Visualizer / Dynamic State -->
+          <div class="pulse-wrapper" id="pulseWrapper">
+            <div class="pulse-outer-ring" id="pulseRing">
+              <div class="pulse-inner-core">
+                <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+                <div class="agent-avatar-icon" id="agentIcon">
+                  <!-- Waveform visual or mic icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mic-svg" id="micIconSvg">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" x2="12" y1="19" y2="22"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent Spoken Text / Realtime Transcription -->
+          <div class="transcription-container" id="transcriptionContainer">
+            <div class="transcription-status" id="transcriptionStatus">Agente hablando...</div>
+            <div class="transcription-body" id="transcriptionBody">
+              <span class="placeholder-text" id="transcriptionPlaceholder">Escuchando...</span>
+              <span class="typed-text" id="transcriptionText"></span>
+              <span class="text-cursor" id="textCursor">|</span>
+            </div>
+          </div>
+
+          <!-- Option Selector Area (Shown for structured choice questions) -->
+          <div class="interactive-options-container hidden" id="optionsContainer">
+            <!-- Chips or checkboxes will be rendered here dynamically -->
+          </div>
+
+          <!-- Fallback Keyboard Input (Expandable) -->
+          <div class="keyboard-input-wrapper collapsed" id="keyboardWrapper">
+            <button type="button" class="btn-keyboard-toggle" id="keyboardToggleBtn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="keyboard-svg">
+                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
+                <line x1="6" y1="8" x2="6.01" y2="8"/>
+                <line x1="10" y1="8" x2="10.01" y2="8"/>
+                <line x1="14" y1="8" x2="14.01" y2="8"/>
+                <line x1="18" y1="8" x2="18.01" y2="8"/>
+                <line x1="6" y1="12" x2="6.01" y2="12"/>
+                <line x1="18" y1="12" x2="18.01" y2="12"/>
+                <line x1="7" y1="16" x2="17" y2="16"/>
+                <line x1="10" y1="12" x2="14" y2="12"/>
+              </svg>
+              <span>Escribir respuesta con el teclado</span>
+            </button>
+            <div class="keyboard-textarea-container" id="keyboardTextareaContainer">
+              <textarea class="keyboard-textarea" id="keyboardTextarea" placeholder="Escribe tu respuesta aquí..."></textarea>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Flow Navigation Bottom Controls -->
+        <div class="controls-panel" id="controlsPanel">
+          <button type="button" class="btn-control secondary hidden" id="prevBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-svg">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+            <span>Anterior</span>
+          </button>
+          
+          <button type="button" class="btn-record-main" id="recordBtn" aria-label="Iniciar grabación de voz">
+            <div class="record-ring"></div>
+            <div class="record-core">
+              <!-- Mic icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="record-mic-svg">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" x2="12" y1="19" y2="22"/>
+              </svg>
+            </div>
+          </button>
+
+          <button type="button" class="btn-control primary" id="nextBtn" disabled>
+            <span>Siguiente</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-svg">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- Radiografía Diagnostic Report (Initially Hidden) -->
+      <section class="report-section hidden" id="reportSection">
+        
+        <div class="report-header">
+          <div class="success-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-svg">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>ESCANEO COMPLETADO</span>
+          </div>
+          <h1 class="report-title">Radiografía de Negocio: Fase 0</h1>
+          <p class="report-subtitle">Resumen de diagnóstico de viabilidad y oportunidades de automatización de Inteligencia Artificial.</p>
+        </div>
+
+        <div class="report-dashboard">
+          
+          <!-- Left Column: Core Parameters Card -->
+          <div class="dashboard-sidebar">
+            <div class="dashboard-card">
+              <h2 class="card-subtitle">Datos Generales</h2>
+              <div class="metadata-grid">
+                <div class="metadata-item">
+                  <span class="metadata-label">Cliente</span>
+                  <span class="metadata-val" id="reportUser">Ainna Bosch</span>
+                </div>
+                <div class="metadata-item">
+                  <span class="metadata-label">Cargo / Rol</span>
+                  <span class="metadata-val" id="reportRole">Tallerista</span>
+                </div>
+                <div class="metadata-item">
+                  <span class="metadata-label">Empresa</span>
+                  <span class="metadata-val" id="reportCompany">Ainna Workshops</span>
+                </div>
+                <div class="metadata-item">
+                  <span class="metadata-label">Equipo</span>
+                  <span class="metadata-val" id="reportTeam">1 a 5 personas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-card">
+              <h2 class="card-subtitle">Ecosistema Digital</h2>
+              <ul class="ecosystem-list" id="reportEcosystem">
+                <!-- Ecosystem entries inserted here -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Full Markdown Summary -->
+          <div class="dashboard-main">
+            <div class="dashboard-card report-preview-card">
+              <div class="card-header-actions">
+                <h2 class="card-subtitle">Reporte de Viabilidad</h2>
+                <button type="button" class="btn-text-action" id="copyReportBtn">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span id="copyBtnText">Copiar</span>
+                </button>
+              </div>
+              <div class="report-content-view" id="reportContentView">
+                <!-- Pre-formatted dynamic markdown content -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Final Actions -->
+        <div class="report-actions-panel">
+          <button type="button" class="btn-report-action secondary" id="restartBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+            <span>Iniciar Nuevo Diagnóstico</span>
+          </button>
+          
+          <button type="button" class="btn-report-action primary" id="downloadReportBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" x2="12" y1="15" y2="3"/>
+            </svg>
+            <span>Descargar Reporte (.md)</span>
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 EmpresariosTech. Diseñado para optimizar procesos empresariales mediante IA.</p>
+    </footer>
+
+  </div>
+
+  <!-- JS Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
